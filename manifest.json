@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "USPS Pickup Filler",
+  "version": "2.0.0",
+  "description": "One-click fills your saved details into the USPS Schedule a Pickup form, checks availability, and sets your pickup location.",
+  "permissions": ["storage", "activeTab", "scripting", "webNavigation"],
+  "host_permissions": ["https://*.usps.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "USPS Pickup Filler",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

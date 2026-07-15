@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      --blue: #333366;
+      --blue-dark: #262650;
+      --red: #e21e2c;
+      --border: #ccc;
+      --bg: #f7f7f9;
+      --text: #1a1a1a;
+      --muted: #666;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      width: 340px;
+      margin: 0;
+      padding: 12px 14px 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0 0 8px;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--blue);
+      margin: 14px 0 2px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #ececf0;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #444;
+      margin: 8px 0 3px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 13px;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { resize: vertical; min-height: 46px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+    .row { display: flex; gap: 8px; }
+    .row > div { flex: 1; }
+    .narrow { flex: 0 0 60px; }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #444;
+    }
+    .check input { width: auto; }
+    .check label { margin: 0; }
+    #companyWrap { display: none; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      background: var(--bg);
+      border: 1px solid #e2e2e8;
+      border-radius: 6px;
+    }
+    .toggle-row span { font-size: 12px; font-weight: 600; color: #444; }
+    .switch { position: relative; display: inline-block; width: 40px; height: 22px; flex: 0 0 auto; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch .track {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #bbb; border-radius: 22px; transition: background 0.15s;
+    }
+    .switch .track::before {
+      content: ""; position: absolute; height: 16px; width: 16px;
+      left: 3px; bottom: 3px; background: #fff; border-radius: 50%;
+      transition: transform 0.15s;
+    }
+    .switch input:checked + .track { background: var(--blue); }
+    .switch input:checked + .track::before { transform: translateX(18px); }
+
+    .actions { margin-top: 14px; display: flex; gap: 8px; }
+    button {
+      flex: 1;
+      padding: 9px 0;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #fill { background: var(--blue); color: #fff; }
+    #fill:hover { background: var(--blue-dark); }
+    #clear {
+      background: var(--bg);
+      color: #444;
+      border: 1px solid var(--border);
+      flex: 0 0 70px;
+    }
+    #clear:hover { background: #ececf0; }
+
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      min-height: 16px;
+      color: #2e7d32;
+    }
+    #status.error { color: var(--red); }
+    .hint {
+      font-size: 10px;
+      color: #999;
+      margin-top: 8px;
+      line-height: 1.4;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <h1>📮 USPS Pickup Filler</h1>
+
+  <div class="toggle-row">
+    <span>Auto-fill when I open the pickup page</span>
+    <label class="switch">
+      <input id="autofill" type="checkbox" />
+      <span class="track"></span>
+    </label>
+  </div>
+  <div class="toggle-row">
+    <span>Check availability &amp; set pickup location</span>
+    <label class="switch">
+      <input id="autostep2" type="checkbox" />
+      <span class="track"></span>
+    </label>
+  </div>
+
+  <div class="section-title">Contact &amp; Address</div>
+
+  <div class="check">
+    <input id="business" type="checkbox" />
+    <label for="business">This is a business address</label>
+  </div>
+
+  <div id="companyWrap">
+    <label for="company">Company Name</label>
+    <input id="company" type="text" autocomplete="off" />
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="firstName">First Name</label>
+      <input id="firstName" type="text" autocomplete="off" />
+    </div>
+    <div class="narrow">
+      <label for="middleInitial">M.I.</label>
+      <input id="middleInitial" type="text" maxlength="1" autocomplete="off" />
+    </div>
+    <div>
+      <label for="lastName">Last Name</label>
+      <input id="lastName" type="text" autocomplete="off" />
+    </div>
+  </div>
+
+  <label for="street">Street Address</label>
+  <input id="street" type="text" autocomplete="off" />
+
+  <label for="street2">Apt/Suite/Other</label>
+  <input id="street2" type="text" autocomplete="off" />
+
+  <label for="city">City</label>
+  <input id="city" type="text" autocomplete="off" />
+
+  <label for="state">State</label>
+  <select id="state">
+    <option value="">Select</option>
+    <option value="AL">AL - Alabama</option>
+    <option value="AK">AK - Alaska</option>
+    <option value="AS">AS - American Samoa</option>
+    <option value="AZ">AZ - Arizona</option>
+    <option value="AR">AR - Arkansas</option>
+    <option value="CA">CA - California</option>
+    <option value="CO">CO - Colorado</option>
+    <option value="CT">CT - Connecticut</option>
+    <option value="DE">DE - Delaware</option>
+    <option value="DC">DC - District of Columbia</option>
+    <option value="FM">FM - Federated States of Micronesia</option>
+    <option value="FL">FL - Florida</option>
+    <option value="GA">GA - Georgia</option>
+    <option value="GU">GU - Guam</option>
+    <option value="HI">HI - Hawaii</option>
+    <option value="ID">ID - Idaho</option>
+    <option value="IL">IL - Illinois</option>
+    <option value="IN">IN - Indiana</option>
+    <option value="IA">IA - Iowa</option>
+    <option value="KS">KS - Kansas</option>
+    <option value="KY">KY - Kentucky</option>
+    <option value="LA">LA - Louisiana</option>
+    <option value="ME">ME - Maine</option>
+    <option value="MH">MH - Marshall Islands</option>
+    <option value="MD">MD - Maryland</option>
+    <option value="MA">MA - Massachusetts</option>
+    <option value="MI">MI - Michigan</option>
+    <option value="MN">MN - Minnesota</option>
+    <option value="MS">MS - Mississippi</option>
+    <option value="MO">MO - Missouri</option>
+    <option value="MT">MT - Montana</option>
+    <option value="NE">NE - Nebraska</option>
+    <option value="NV">NV - Nevada</option>
+    <option value="NH">NH - New Hampshire</option>
+    <option value="NJ">NJ - New Jersey</option>
+    <option value="NM">NM - New Mexico</option>
+    <option value="NY">NY - New York</option>
+    <option value="NC">NC - North Carolina</option>
+    <option value="ND">ND - North Dakota</option>
+    <option value="MP">MP - Northern Mariana Islands</option>
+    <option value="OH">OH - Ohio</option>
+    <option value="OK">OK - Oklahoma</option>
+    <option value="OR">OR - Oregon</option>
+    <option value="PW">PW - Palau</option>
+    <option value="PA">PA - Pennsylvania</option>
+    <option value="PR">PR - Puerto Rico</option>
+    <option value="RI">RI - Rhode Island</option>
+    <option value="SC">SC - South Carolina</option>
+    <option value="SD">SD - South Dakota</option>
+    <option value="TN">TN - Tennessee</option>
+    <option value="TX">TX - Texas</option>
+    <option value="UT">UT - Utah</option>
+    <option value="VT">VT - Vermont</option>
+    <option value="VI">VI - Virgin Islands</option>
+    <option value="VA">VA - Virginia</option>
+    <option value="WA">WA - Washington</option>
+    <option value="WV">WV - West Virginia</option>
+    <option value="WI">WI - Wisconsin</option>
+    <option value="WY">WY - Wyoming</option>
+    <option value="AA">AA - Armed Forces Americas</option>
+    <option value="AE">AE - Armed Forces Africa</option>
+    <option value="AP">AP - Armed Forces Pacific</option>
+  </select>
+
+  <label for="zip">ZIP Code</label>
+  <input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="00000" autocomplete="off" />
+
+  <div class="row">
+    <div>
+      <label for="phone">Phone</label>
+      <input id="phone" type="text" inputmode="tel" maxlength="12" placeholder="000-000-0000" autocomplete="off" />
+    </div>
+    <div class="narrow">
+      <label for="ext">Ext.</label>
+      <input id="ext" type="text" inputmode="numeric" maxlength="4" autocomplete="off" />
+    </div>
+  </div>
+
+  <label for="email">Email</label>
+  <input id="email" type="text" inputmode="email" placeholder="email123@email.com" autocomplete="off" />
+
+  <label for="dog">Is there a dog at this address?</label>
+  <select id="dog">
+    <option value="">— leave unset —</option>
+    <option value="NO">No, there isn't a dog</option>
+    <option value="YES">Yes, there is a dog</option>
+  </select>
+
+  <div class="section-title">Pickup Location</div>
+
+  <label for="packageLocation">Where should we pick up your package(s)?</label>
+  <select id="packageLocation">
+    <option value="">— leave unset —</option>
+    <option value="In_Box">In/At Mailbox</option>
+    <option value="Porch">On the Porch</option>
+    <option value="Front_Door">Front Door</option>
+    <option value="Back_Door">Back Door</option>
+    <option value="Side_Door">Side Door</option>
+    <option value="Knock">Knock on Door/Ring Bell</option>
+    <option value="Mail_Room">Mail Room</option>
+    <option value="Office">Office</option>
+    <option value="Reception">Reception</option>
+    <option value="Other">Other (instructions required)</option>
+  </select>
+
+  <label for="instructions">Special instructions (optional)</label>
+  <textarea id="instructions" maxlength="255" rows="2"></textarea>
+
+  <div class="actions">
+    <button id="fill">Fill</button>
+    <button id="clear">Clear</button>
+  </div>
+
+  <div id="status"></div>
+  <div class="hint">
+    <span>Saved in this browser only.</span>
+    <span>v2.0.0</span>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
