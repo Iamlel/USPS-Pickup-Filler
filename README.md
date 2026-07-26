@@ -35,3 +35,5 @@ checks availability and sets your pickup location automatically.
 The status line reports how many fields were filled and whether Step 2 was
 reached. If USPS asks you to confirm/standardize the address, do that once, then
 click Fill again to continue to Step 2.
+
+**Disclaimer:** This is fully vibe-coded.
